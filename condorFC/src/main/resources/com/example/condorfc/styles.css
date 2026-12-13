@@ -1,0 +1,50 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f4f6f9;
+}
+
+.header-panel {
+    -fx-background-color: #1b365d;
+    -fx-padding: 15px 20px;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.kpi-card {
+    -fx-background-color: white;
+    -fx-border-color: #dce1e7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 18px;
+}
+
+.kpi-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b365d;
+}
+
+.btn-primary {
+    -fx-background-color: #1e7e34;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-warning {
+    -fx-background-color: #e0a800;
+    -fx-text-fill: #212529;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-danger {
+    -fx-background-color: #c82333;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}

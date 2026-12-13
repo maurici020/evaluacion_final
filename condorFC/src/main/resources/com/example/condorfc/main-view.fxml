@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="620.0" prefWidth="980.0" stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.condorfc.controller.MainController">
+
+    <top>
+        <VBox spacing="10.0">
+            <HBox alignment="CENTER_LEFT" styleClass="header-panel">
+                <Label styleClass="header-title" text="Club Deportivo Cóndor FC - Gestión de Plantel" />
+            </HBox>
+
+            <!-- Barra de búsqueda (RF3) y Botones CRUD -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <padding><Insets left="20.0" right="20.0" top="5.0" /></padding>
+                <Label text="Buscar (Código o DT):" />
+                <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Ej: JUG-0010 o Carlos..." />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleNuevo" styleClass="btn-primary" text="+ Registrar Futbolista" />
+                <Button onAction="#handleEditar" styleClass="btn-warning" text="Editar Seleccionado" />
+                <Button onAction="#handleEliminar" styleClass="btn-danger" text="Eliminar Seleccionado" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0" /></padding>
+            <TableView fx:id="tablaFutbolistas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+                    <TableColumn fx:id="colNombre" prefWidth="190.0" text="Nombre Completo" />
+                    <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo / Categoría" />
+                    <TableColumn fx:id="colDorsal" prefWidth="65.0" text="Dorsal" />
+                    <TableColumn fx:id="colDT" prefWidth="170.0" text="Director Técnico" />
+                    <TableColumn fx:id="colEstado" prefWidth="120.0" text="Estado" />
+                    <TableColumn fx:id="colRemuneracion" prefWidth="140.0" text="Remuneración (CLP)" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Indicadores Permanentes (Requisito I4) -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="25.0">
+            <padding><Insets bottom="15.0" left="20.0" right="20.0" top="5.0" /></padding>
+            <HBox styleClass="kpi-card">
+                <Label fx:id="lblTotalRegistrados" styleClass="kpi-label" text="Futbolistas Registrados: 0" />
+            </HBox>
+            <HBox styleClass="kpi-card">
+                <Label fx:id="lblSumaRemuneraciones" styleClass="kpi-label" text="Planilla Mensual Total: $0 CLP" />
+            </HBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="* Regla R4 activa: 10% descuento si un DT dirige 3 o más jugadores." />
+        </HBox>
+    </bottom>
+</BorderPane>

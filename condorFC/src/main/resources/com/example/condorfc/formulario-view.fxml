@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="520.0" spacing="12.0" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.condorfc.controller.FormularioController">
+    <padding><Insets bottom="20.0" left="25.0" right="25.0" top="20.0" /></padding>
+
+    <Label fx:id="lblTituloFormulario" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Registrar Futbolista" />
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="170.0" />
+            <ColumnConstraints prefWidth="290.0" />
+        </columnConstraints>
+
+        <Label text="Código Ficha (JUG-0000):" GridPane.rowIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="JUG-2026" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Nombre Completo:" GridPane.rowIndex="1" />
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Edad (15 - 45):" GridPane.rowIndex="2" />
+        <TextField fx:id="txtEdad" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Dorsal (1 - 99):" GridPane.rowIndex="3" />
+        <TextField fx:id="txtDorsal" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Estado Deportivo:" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cbEstado" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Fecha de Ingreso:" GridPane.rowIndex="5" />
+        <DatePicker fx:id="dpFechaIngreso" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Director Técnico:" GridPane.rowIndex="6" />
+        <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <ComboBox fx:id="cbDirectorTecnico" prefWidth="215.0" />
+            <Button onAction="#handleNuevoDT" text="+ DT" />
+        </HBox>
+
+        <Label text="Tipo de Futbolista:" GridPane.rowIndex="7" />
+        <ComboBox fx:id="cbTipo" onAction="#handleCambioTipo" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+        <!-- Campos propios Profesional (RF6) -->
+        <Label text="Sueldo Base (CLP):" GridPane.rowIndex="8" />
+        <TextField fx:id="txtSueldoBase" promptText="500000 - 15000000" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+        <Label text="Goles / Asistencias Mes:" GridPane.rowIndex="9" />
+        <TextField fx:id="txtGolesAsistencias" promptText="0 - 50" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+        <!-- Campos propios Juvenil (RF6) -->
+        <Label text="Categoría Formativa:" GridPane.rowIndex="10" />
+        <ComboBox fx:id="cbCategoria" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+
+        <Label text="Porcentaje Asistencia (0 - 100):" GridPane.rowIndex="11" />
+        <TextField fx:id="txtAsistencia" promptText="0 - 100" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#handleCancelar" text="Cancelar" />
+        <Button onAction="#handleGuardar" styleClass="btn-primary" text="Guardar Ficha" />
+    </HBox>
+</VBox>
